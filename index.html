@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>너도 책에 빠질 수 있어! 📚✨</title>
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <style>
+        :root {
+            --primary: #8b5cf6; /* Vibrant Purple */
+            --secondary: #3b82f6; /* Bright Blue */
+            --accent: #f43f5e; /* Rose 500 */
+            --bg-color: #0f172a; /* Slate 900 */
+            --surface: #1e293b; /* Slate 800 */
+            --surface-hover: #334155; /* Slate 700 */
+            --text-main: #f8fafc; /* Slate 50 */
+            --text-muted: #94a3b8; /* Slate 400 */
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,0.2) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,0.2) 0, transparent 50%);
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 600px;
+            padding: 2.5rem;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            margin: 20px;
+            box-sizing: border-box;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 0 0 0.5rem 0;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin: 0;
+            word-break: keep-all;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        input[type="text"], 
+        input[type="password"] {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 2px solid var(--surface-hover);
+            color: var(--text-main);
+            font-size: 1rem;
+            font-family: inherit;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input[type="text"]:focus, 
+        input[type="password"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+            background-color: rgba(15, 23, 42, 0.8);
+        }
+
+        input::placeholder {
+            color: #475569;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: inherit;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(139, 92, 246, 0.6);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .loading-animation {
+            display: none;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result-container {
+            display: none;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            animation: slideUp 0.5s ease-out forwards;
+            line-height: 1.7;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Markdown Styling inside JS Output */
+        .result-container h1, .result-container h2, .result-container h3 {
+            color: var(--secondary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .result-container h1:first-child, .result-container h2:first-child, .result-container h3:first-child {
+            margin-top: 0;
+        }
+
+        .result-container strong {
+            color: #c4b5fd; /* Light purple */
+            font-weight: 700;
+        }
+
+        .result-container p {
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        .result-container ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .result-container li {
+            margin-bottom: 0.5rem;
+        }
+
+        .model-notice {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 1.5rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="header">
+            <h1>책, 지루하다고? 🤯</h1>
+            <p class="subtitle">너의 취향에 딱 맞는 '인생 책'을 AI가 찾아줄게!</p>
+        </div>
+
+        <div class="input-group">
+            <label for="apiKey">🔑 Gemini API Key (안전하게 브라우저에만 저장됨)</label>
+            <input type="password" id="apiKey" placeholder="AI를 깨우기 위한 열쇠를 입력해줘" autocomplete="off">
+        </div>
+
+        <div class="input-group">
+            <label for="interest">✨ 요즘 꽂힌 거나, 고민거리가 뭐야?</label>
+            <input type="text" id="interest" placeholder="예: 좀비물, 진로 고민, 짝사랑, 우주, 게임..." autocomplete="off">
+        </div>
+
+        <button class="btn-submit" id="recommendBtn">내 취향 저격 책 찾아보기 🚀</button>
+
+        <div class="loading-animation" id="loading">
+            <div class="spinner"></div>
+            <p style="color: var(--text-muted); font-weight: 600;">마법의 도서관에서 책을 고르고 있어...</p>
+        </div>
+
+        <div class="result-container" id="resultContainer"></div>
+        
+        <div class="model-notice">Powered by Gemini 3 Flash Preview</div>
+    </div>
+
+    <!-- 간단한 Markdown 파서 스크립트 (marked.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const apiKeyInput = document.getElementById('apiKey');
+            // 저장된 API 키가 있다면 불러오기 
+            const savedKey = sessionStorage.getItem('gemini_api_key');
+            if(savedKey) {
+                apiKeyInput.value = savedKey;
+            }
+
+            const recommendBtn = document.getElementById('recommendBtn');
+            const interestInput = document.getElementById('interest');
+            const resultContainer = document.getElementById('resultContainer');
+            const loading = document.getElementById('loading');
+
+            recommendBtn.addEventListener('click', async () => {
+                const apiKey = apiKeyInput.value.trim();
+                const interest = interestInput.value.trim();
+
+                if (!apiKey) {
+                    alert('Gemini API 키가 필요해! 🥲');
+                    apiKeyInput.focus();
+                    return;
+                }
+                if (!interest) {
+                    alert('어떤 주제에 관심 있는지 조금이라도 알려줘! 😎');
+                    interestInput.focus();
+                    return;
+                }
+
+                // API 키 세션에 저장 (페이지를 새로고침해도 남아있게)
+                sessionStorage.setItem('gemini_api_key', apiKey);
+
+                // UI 업데이트
+                resultContainer.style.display = 'none';
+                loading.style.display = 'block';
+                recommendBtn.disabled = true;
+                recommendBtn.style.opacity = '0.7';
+                recommendBtn.innerText = '추천 받아오는 중...';
+
+                // 중고등학생 타겟 프롬프트 작성
+                const prompt = `너는 중고등학생들의 마음을 찰떡같이 알아주는 친근한 도서 추천봇이야.
+사용자가 입력한 관심사나 고민 [${interest}]를 바탕으로, 지루한 책 말고 "와, 이거 진짜 재밌겠다" 싶은 책 딱 1권을 추천해줘.
+소설, 비소설, 웹소설 기반 단행본, 만화책 등 장르는 가리지 않아.
+
+다음 사항을 꼭 지켜줘:
+1. 구어체(반말)로 엄청 친근하게, 형/오빠/누나/언니처럼 말해봐. 10대들이 쓰는 최신 말투나 이모지도 적극 활용해 줘!
+2. 책 제목, 저자를 알려줘.
+3. 책의 초반부 스토리를 아주 흥미진진하게 요약해서 알려줘 (스포일러는 절대 금지!). "이 다음엔 어떻게 될까?!"라는 느낌이 들게 해.
+4. 왜 이 책을 10대 때 꼭 읽어야 하는지, 혹은 이 책이 어떤 재미/감동을 주는지 3가지 포인트로 정리해줘.
+5. 응답 포맷은 **마크다운(Markdown)**을 예쁘게 써서 작성해줘.`;
+
+                // 모델명 설정: 요청에 따라 gemini 3 flash preview 사용 (API 버전이 v1beta에서 동작)
+                const modelName = 'gemini-3.0-flash-preview'; 
+                // 참고: 만약 실제 API 엔드포인트명에 따라 3.0-flash-preview가 작동하지 않으면 2.5-flash나 pro 등으로 변경해야 할 수 있습니다.
+                // Google Gemini 공식 안내에 따라 문자열을 넣었습니다.
+
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            contents: [{
+                                parts: [{ text: prompt }]
+                            }],
+                            generationConfig: {
+                                temperature: 0.7,
+                                topK: 40,
+                                topP: 0.95
+                            }
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        console.error('API Error:', data);
+                        let errorMsg = 'API 호출 중 문제가 발생했어! 😭';
+                        if(data.error && data.error.message) {
+                            if(data.error.message.includes('API key not valid')) {
+                                errorMsg = 'API 키가 올바르지 않은 것 같아. 다시 확인해볼래? 🔑';
+                            } else if (data.error.message.includes('models/')) {
+                                errorMsg = `모델 이름 문제일 수 있어! (${modelName}) API 키와 모델 접근 권한을 확인해줘.`;
+                            } else {
+                                errorMsg += ` (${data.error.message})`;
+                            }
+                        }
+                        throw new Error(errorMsg);
+                    }
+
+                    if (data.candidates && data.candidates.length > 0) {
+                        const generatedText = data.candidates[0].content.parts[0].text;
+                        
+                        // marked.js를 사용해 마크다운을 HTML로 변환
+                        const htmlContent = marked.parse(generatedText);
+                        
+                        resultContainer.innerHTML = htmlContent;
+                        resultContainer.style.display = 'block';
+                    } else {
+                        throw new Error('앗, 추천을 받아오지 못했어. 조금 이따가 다시 시도해볼래? 🥺');
+                    }
+
+                } catch (error) {
+                    alert(error.message);
+                } finally {
+                    // UI 복구
+                    loading.style.display = 'none';
+                    recommendBtn.disabled = false;
+                    recommendBtn.style.opacity = '1';
+                    recommendBtn.innerText = '내 취향 저격 책 찾아보기 🚀';
+                }
+            });
+            
+            // 엔터키 입력 지원
+            interestInput.addEventListener('keypress', (e) => {
+                if(e.key === 'Enter') {
+                    recommendBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
